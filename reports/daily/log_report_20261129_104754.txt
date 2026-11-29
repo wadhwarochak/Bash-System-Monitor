@@ -1,0 +1,23 @@
+==================================
+ LINUX SYSTEM MONITOR - LOG REPORT
+==================================
+Generated: Sun Nov 29 10:47:54 IST 2026
+
+Total Log Entries : 200
+INFO              : 79
+WARNING           : 46
+ERROR             : 54
+CRITICAL          : 21
+
+LATEST 10 ERRORS
+==================================
+2026-11-29 10:47:53 ERROR Database connection failed - Order ID: 2418
+2026-11-29 10:47:53 CRITICAL Application service unavailable - Order ID: 9897
+2026-11-29 10:47:54 ERROR Database connection failed - Order ID: 4326
+2026-11-29 10:47:54 ERROR Database connection failed - Order ID: 4291
+2026-11-29 10:47:54 ERROR Database connection failed - Order ID: 4911
+2026-11-29 10:47:54 ERROR Database connection failed - Order ID: 1195
+2026-11-29 10:47:54 ERROR Payment transaction failed - Order ID: 4394
+2026-11-29 10:47:54 ERROR Database connection failed - Order ID: 6161
+2026-11-29 10:47:54 ERROR Database connection failed - Order ID: 3707
+2026-11-29 10:47:54 ERROR Database connection failed - Order ID: 6914
