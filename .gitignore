@@ -1,0 +1,14 @@
+# Generated application logs
+logs/*.log
+logs/daily/*.log
+
+# Compressed archives
+archive/daily/*.gz
+
+# Generated reports
+reports/daily/*.txt
+reports/weekly/*.txt
+
+# Temporary files
+*.tmp
+*.bak
