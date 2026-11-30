@@ -1,0 +1,66 @@
+Connect ec2
+$ ssh -i rw.pem ec2-user@3.27.229.122
+
+
+Check machine details
+whoami
+hostname
+cat /etc/os-release
+
+
+Install git
+sudo dnf install git -y
+
+Clone the repo
+git clone https://github.com/wadhwarochak/Bash-System-Monitor.git
+
+Install required utilities
+
+Verify
+bash --version | head -1
+git --version
+gzip --version | head -1
+
+
+Make logs/reports directories
+mkdir -p logs/daily
+mkdir -p archive/daily
+mkdir -p reports/daily
+mkdir -p reports/weekly
+
+
+
+Generate logs
+./scripts/generate_test_history.sh
+bash log_generator.sh
+
+
+
+Verify the logs
+[ec2-user@ip-172-31-32-169 Bash-System-Monitor]$ pwd
+/home/ec2-user/Bash-System-Monitor
+[ec2-user@ip-172-31-32-169 Bash-System-Monitor]$ echo "===== TOTAL DAILY LOG FILES ====="
+find logs/daily -maxdepth 1 -name "*.log" | wc -l
+
+echo "===== TOTAL LOG STORAGE ====="
+du -sh logs/daily/
+
+echo "===== LARGEST LOG FILES ====="
+ls -lhS logs/daily/ | head -10
+===== TOTAL DAILY LOG FILES =====
+60
+===== TOTAL LOG STORAGE =====
+23M     logs/daily/
+===== LARGEST LOG FILES =====
+total 23M
+-rw-r--r--. 1 ec2-user ec2-user 6.5M Nov 30 04:00 application_2026-11-21.log
+-rw-r--r--. 1 ec2-user ec2-user 6.5M Nov 30 04:00 application_2026-11-01.log
+-rw-r--r--. 1 ec2-user ec2-user 6.5M Nov 30 04:00 application_2026-10-12.log
+-rw-r--r--. 1 ec2-user ec2-user  15K Nov 30 04:00 application_2026-11-30.log
+-rw-r--r--. 1 ec2-user ec2-user 7.2K Nov 30 04:00 application_2026-10-23.log
+-rw-r--r--. 1 ec2-user ec2-user 7.2K Nov 30 04:00 application_2026-10-21.log
+-rw-r--r--. 1 ec2-user ec2-user 7.2K Nov 30 04:00 application_2026-11-25.log
+-rw-r--r--. 1 ec2-user ec2-user 7.2K Nov 30 04:00 application_2026-10-05.log
+-rw-r--r--. 1 ec2-user ec2-user 7.2K Nov 30 04:00 application_2026-10-24.log
+[ec2-user@ip-172-31-32-169 Bash-System-Monitor]$
+
