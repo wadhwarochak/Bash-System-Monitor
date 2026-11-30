@@ -1,37 +1,9 @@
-
 #!/bin/bash
-
-# ==========================================
-# SYSTEM INFORMATION MONITORING SCRIPT
-# Module 02 - System Monitoring
-# ==========================================
-
-echo "======================================"
-echo "        SYSTEM INFORMATION"
-echo "======================================"
-
-echo ""
-echo "Hostname:"
-hostname
-
-echo ""
-echo "Kernel Version:"
-uname -r
-
-echo ""
-echo "Operating System:"
-grep '^PRETTY_NAME=' /etc/os-release | cut -d '"' -f 2
-
-echo ""
-echo "System Uptime:"
-uptime
-
-echo ""
-echo "Logged-in User:"
-whoami
-
-echo ""
-echo "======================================"
-echo "       INFORMATION COMPLETE"
-echo "======================================"
-
+echo "===== SYSTEM INFORMATION ====="
+echo "Hostname: $(hostname)"
+echo "Kernel: $(uname -r)"
+. /etc/os-release
+echo "OS: $PRETTY_NAME"
+echo "Uptime: $(uptime -p 2>/dev/null || uptime)"
+echo "User: $(whoami)"
+echo "CPU cores: $(nproc)"

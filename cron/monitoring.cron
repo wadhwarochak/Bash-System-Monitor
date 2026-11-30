@@ -1,0 +1,2 @@
+# Daily full monitoring run at 08:00 server time
+0 8 * * * /home/ec2-user/Bash-System-Monitor/scripts/monitoring/run_all_monitors.sh >> /home/ec2-user/Bash-System-Monitor/reports/monitoring/cron.log 2>&1
